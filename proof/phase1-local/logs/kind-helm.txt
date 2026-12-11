@@ -1,0 +1,54 @@
+Creating cluster "fedgraph" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 11s 💚
+Set kubectl context to "kind-fedgraph"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-fedgraph
+
+Have a nice day! 👋
+Image: "fedgraph/catalogue:dev" with ID "sha256:0b0e55548aac888ca71d53156bf82e518ad2c2d5ec6e163dd518575ddcaac246" not yet present on node "fedgraph-control-plane", loading...
+Image: "fedgraph/inventory:dev" with ID "sha256:9ff979574473b43be250991473a32a1140ded068c7bb5061adc8f8fb2d2ad8d5" not yet present on node "fedgraph-control-plane", loading...
+Image: "fedgraph/pricing:dev" with ID "sha256:04425157fa00917b5dadd02c044b081c2d2ac59b0a16459efd561a3a7c740355" not yet present on node "fedgraph-control-plane", loading...
+Image: "fedgraph/restview:dev" with ID "sha256:8eb1f914380073c15e3858f5f3d69a223fb5799ae0ae05ae6b4a76ad70297d43" not yet present on node "fedgraph-control-plane", loading...
+Release "fg" does not exist. Installing it now.
+NAME: fg
+LAST DEPLOYED: Fri Dec 11 19:27:01 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+Waiting for deployment "catalogue" rollout to finish: 0 of 1 updated replicas are available...
+deployment "catalogue" successfully rolled out
+deployment "elasticsearch" successfully rolled out
+deployment "inventory" successfully rolled out
+deployment "postgres" successfully rolled out
+deployment "pricing" successfully rolled out
+deployment "restview" successfully rolled out
+Waiting for deployment "router" rollout to finish: 0 of 1 updated replicas are available...
+deployment "router" successfully rolled out
+NAME                             READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+catalogue-7c7c485489-m7mxj       1/1     Running   0          9m17s   10.244.0.8    fedgraph-control-plane   <none>           <none>
+elasticsearch-6659f9848c-fj62k   1/1     Running   0          9m17s   10.244.0.7    fedgraph-control-plane   <none>           <none>
+inventory-8474d67748-8c6mv       1/1     Running   0          9m17s   10.244.0.6    fedgraph-control-plane   <none>           <none>
+postgres-7c985c895-44f22         1/1     Running   0          9m17s   10.244.0.5    fedgraph-control-plane   <none>           <none>
+pricing-76d77877cd-n4bzh         1/1     Running   0          9m17s   10.244.0.11   fedgraph-control-plane   <none>           <none>
+restview-85c59554b8-tkdg6        1/1     Running   0          9m16s   10.244.0.10   fedgraph-control-plane   <none>           <none>
+router-8f69858f7-pd48g           1/1     Running   0          9m17s   10.244.0.9    fedgraph-control-plane   <none>           <none>
+--- federated query on kind
+{"data":{"search":[{"id":"p0001","name":"Compact Sofa","score":6.883898,"stock":7,"price":{"amount":21.36,"currency":"USD"},"available":true},{"id":"p0011","name":"Rugged Sofa","score":6.883898,"stock":27,"price":{"amount":35.06,"currency":"USD"},"available":true}]}}
+

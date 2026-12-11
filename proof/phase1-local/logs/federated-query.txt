@@ -1,0 +1,42 @@
+# one federated query: catalogue (Elasticsearch) + inventory (PostgreSQL) + pricing (PostgreSQL, gRPC to inventory)
+{ search(q: "couch", limit: 3) { id name score stock price { amount currency } available } }
+
+{
+  "data": {
+    "search": [
+      {
+        "id": "p0001",
+        "name": "Compact Sofa",
+        "score": 6.883898,
+        "stock": 7,
+        "price": {
+          "amount": 21.36,
+          "currency": "USD"
+        },
+        "available": true
+      },
+      {
+        "id": "p0011",
+        "name": "Rugged Sofa",
+        "score": 6.883898,
+        "stock": 27,
+        "price": {
+          "amount": 35.06,
+          "currency": "USD"
+        },
+        "available": true
+      },
+      {
+        "id": "p0021",
+        "name": "Silent Sofa",
+        "score": 6.883898,
+        "stock": 47,
+        "price": {
+          "amount": 48.76,
+          "currency": "USD"
+        },
+        "available": true
+      }
+    ]
+  }
+}

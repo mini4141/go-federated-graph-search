@@ -1,0 +1,10 @@
+# the one ranked Elasticsearch query (multi_match, name^3 and description, synonym_graph at search time)
+{"size":3,"query":{"multi_match":{"query":"couch","fields":["name^3","description"]}}}
+
+# analyzer for the query text: 'couch' expands through config/synonyms.txt
+tokens: ['sofa', 'settee', 'couch']
+
+# top hits
+p0001  score=6.884  Compact Sofa
+p0011  score=6.884  Rugged Sofa
+p0021  score=6.884  Silent Sofa

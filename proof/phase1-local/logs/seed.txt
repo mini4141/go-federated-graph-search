@@ -1,0 +1,3 @@
+Elasticsearch documents: 500
+stock rows in PostgreSQL: 500
+price rows in PostgreSQL: 500

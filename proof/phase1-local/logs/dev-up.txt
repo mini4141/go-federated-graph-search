@@ -1,0 +1,188 @@
+ Image fedgraph/inventory:dev Building 
+ Image fedgraph/pricing:dev Building 
+ Image fedgraph/catalogue:dev Building 
+ Image fedgraph/restview:dev Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.55kB done
+#1 DONE 0.0s
+
+#2 [restview internal] load build definition from Dockerfile
+#2 transferring dockerfile: 451B 0.0s done
+#2 DONE 0.1s
+
+#3 [inventory internal] load metadata for docker.io/library/golang:1.27-alpine
+#3 DONE 0.1s
+
+#4 [restview internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#4 DONE 1.4s
+
+#5 [restview internal] load .dockerignore
+#5 transferring context: 97B done
+#5 DONE 0.0s
+
+#6 [restview stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#6 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.0s done
+#6 DONE 0.0s
+
+#7 [catalogue build 1/6] FROM docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+#7 resolve docker.io/library/golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 0.0s done
+#7 DONE 0.0s
+
+#8 [catalogue internal] load build context
+#8 transferring context: 28.16kB 0.0s done
+#8 transferring context: 28.16kB 0.0s done
+#8 DONE 0.0s
+
+#9 [catalogue build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [catalogue build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [inventory build 4/6] RUN go mod download
+#11 CACHED
+
+#12 [catalogue build 4/6] RUN go mod download
+#12 CACHED
+
+#13 [restview build 4/6] RUN go mod download
+#13 CACHED
+
+#14 [pricing build 4/6] RUN go mod download
+#14 CACHED
+
+#15 [restview build 5/6] COPY . .
+#15 DONE 0.1s
+
+#16 [pricing build 5/6] COPY . .
+#16 DONE 0.1s
+
+#17 [inventory build 5/6] COPY . .
+#17 DONE 0.2s
+
+#18 [catalogue build 5/6] COPY . .
+#18 DONE 0.2s
+
+#19 [pricing build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/pricing
+#19 ...
+
+#20 [restview build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/restview
+#20 ...
+
+#21 [inventory build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/inventory
+#21 ...
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 ...
+
+#20 [restview build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/restview
+#20 DONE 121.1s
+
+#23 [restview stage-1 2/2] COPY --from=build /out/service /service
+#23 CACHED
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 ...
+
+#24 [restview] exporting to image
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:7d48514c186c88447133de4b2109685ed6d6bb4d968f0ceba7d89a490292f871 0.0s done
+#24 exporting config sha256:4e260d935f9e4893599d2a1101242c0a19091c77d3595057ceac7bf2bc733521 0.0s done
+#24 exporting attestation manifest sha256:627b567da6636e87d7104b788c3e8c159f0d14ca84c0e107292f7a88ba920913
+#24 exporting attestation manifest sha256:627b567da6636e87d7104b788c3e8c159f0d14ca84c0e107292f7a88ba920913 0.1s done
+#24 exporting manifest list sha256:8eb1f914380073c15e3858f5f3d69a223fb5799ae0ae05ae6b4a76ad70297d43 0.1s done
+#24 naming to docker.io/fedgraph/restview:dev
+#24 naming to docker.io/fedgraph/restview:dev 0.0s done
+#24 unpacking to docker.io/fedgraph/restview:dev 0.0s done
+#24 DONE 0.5s
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 ...
+
+#25 [restview] resolving provenance for metadata file
+#25 DONE 0.3s
+
+#21 [inventory build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/inventory
+#21 ...
+
+#19 [pricing build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/pricing
+#19 DONE 146.2s
+
+#21 [inventory build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/inventory
+#21 DONE 146.3s
+
+#26 [pricing stage-1 2/2] COPY --from=build /out/service /service
+#26 CACHED
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 ...
+
+#27 [inventory stage-1 2/2] COPY --from=build /out/service /service
+#27 CACHED
+
+#28 [pricing] exporting to image
+#28 exporting layers 0.0s done
+#28 exporting manifest sha256:90595917db26cf9d17066ac8de8567d50b665aa8c1b850cf6d89126f90e43254 done
+#28 exporting config sha256:886ba51dfceacbbf06e7cfcf31f8eebbe9b810d027b2b674f399eb52682e2151 done
+#28 exporting attestation manifest sha256:bae6629003e09d0dace9470c27b710de7d9aa2838513a16b1d6ddf9a7dca20d8 0.0s done
+#28 exporting manifest list sha256:04425157fa00917b5dadd02c044b081c2d2ac59b0a16459efd561a3a7c740355
+#28 exporting manifest list sha256:04425157fa00917b5dadd02c044b081c2d2ac59b0a16459efd561a3a7c740355 0.0s done
+#28 naming to docker.io/fedgraph/pricing:dev done
+#28 unpacking to docker.io/fedgraph/pricing:dev 0.0s done
+#28 DONE 0.3s
+
+#29 [inventory] exporting to image
+#29 exporting layers 0.0s done
+#29 exporting manifest sha256:b214d03c8ac9acaa6601cebc6d51e9e40dca3d8f548f5d0776d4d9d3419d62d4 0.0s done
+#29 exporting config sha256:0fdec87770696c9aeb8e11b9331eb8facf29485008ab9b455dc5d6fc795a95d4 0.0s done
+#29 exporting attestation manifest sha256:ee4ff2cb9ea1dadc9ee0300259a5c82389757ae862d27785a368ea6a43f76214 0.0s done
+#29 exporting manifest list sha256:9ff979574473b43be250991473a32a1140ded068c7bb5061adc8f8fb2d2ad8d5 0.0s done
+#29 naming to docker.io/fedgraph/inventory:dev done
+#29 unpacking to docker.io/fedgraph/inventory:dev 0.0s done
+#29 DONE 0.4s
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 ...
+
+#30 [pricing] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [inventory] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#22 [catalogue build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalogue
+#22 DONE 224.1s
+
+#32 [catalogue stage-1 2/2] COPY --from=build /out/service /service
+#32 CACHED
+
+#33 [catalogue] exporting to image
+#33 exporting layers 0.0s done
+#33 exporting manifest sha256:17da24156f94c00fce6079843409d75169b4aa26ea3d43b5d0bf33e42eb882ae done
+#33 exporting config sha256:df3c41d6510f766b58aff71059b0ae24737a83c3b0eda31033e1c7b4c49188ac done
+#33 exporting attestation manifest sha256:b3147865adbe0213bd06e452c696f92b085de52b9f6e886afc6f4770f8d67032 0.0s done
+#33 exporting manifest list sha256:0b0e55548aac888ca71d53156bf82e518ad2c2d5ec6e163dd518575ddcaac246 0.0s done
+#33 naming to docker.io/fedgraph/catalogue:dev
+#33 naming to docker.io/fedgraph/catalogue:dev done
+#33 unpacking to docker.io/fedgraph/catalogue:dev 0.0s done
+#33 DONE 0.2s
+
+#34 [catalogue] resolving provenance for metadata file
+#34 DONE 0.0s
+ Image fedgraph/inventory:dev Built 
+ Image fedgraph/pricing:dev Built 
+ Image fedgraph/catalogue:dev Built 
+ Image fedgraph/restview:dev Built 
+ Container fedgraph-elasticsearch-1 Running 
+ Container fedgraph-pricing-1 Running 
+ Container fedgraph-catalogue-1 Running 
+ Container fedgraph-router-1 Running 
+ Container fedgraph-restview-1 Running 
+ Container fedgraph-postgres-1 Running 
+ Container fedgraph-inventory-1 Recreate 
+ Container fedgraph-inventory-1 Recreated 
+ Container fedgraph-postgres-1 Waiting 
+ Container fedgraph-postgres-1 Healthy 
+ Container fedgraph-inventory-1 Starting 
+ Container fedgraph-inventory-1 Started 
+stack is up: router http://localhost:4000/, REST view http://localhost:8081, Elasticsearch http://localhost:9200

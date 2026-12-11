@@ -1,17 +1,47 @@
 === RUN   TestSynonymSearch
-    integration_test.go:36: get provider: rootless Docker is not supported on Windows, failed to create Docker provider
---- FAIL: TestSynonymSearch (0.00s)
-FAIL
-FAIL	github.com/mini4141/go-federated-graph-search/services/catalogue	0.729s
+2026/12/11 19:22:07 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 15993 MB
+  Labels:
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  Testcontainers for Go Version: v0.45.0
+  Resolved Docker Host: npipe:////./pipe/docker_engine
+  Resolved Docker Socket Path: //var/run/docker.sock
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: e7e6c2fa-bbd1-4b18-b382-fb847ddd8858
+2026/12/11 19:22:07 🐳 Creating container for image docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+2026/12/11 19:22:07 🐳 Creating container for image testcontainers/ryuk:0.14.0
+2026/12/11 19:22:07 ✅ Container created: 5d791203f6bf
+2026/12/11 19:22:07 🐳 Starting container: 5d791203f6bf
+2026/12/11 19:22:08 ✅ Container started: 5d791203f6bf
+2026/12/11 19:22:08 ⏳ Waiting for container id 5d791203f6bf image: testcontainers/ryuk:0.14.0. Waiting for: all of: [log message "Started", port 8080/tcp to be listening]
+2026/12/11 19:22:09 Shell not found in container
+2026/12/11 19:22:09 🔔 Container is ready: 5d791203f6bf
+2026/12/11 19:22:09 ✅ Container created: 9bf5ad2c1b4a
+2026/12/11 19:22:09 🐳 Starting container: 9bf5ad2c1b4a
+2026/12/11 19:22:10 ✅ Container started: 9bf5ad2c1b4a
+2026/12/11 19:22:10 ⏳ Waiting for container id 9bf5ad2c1b4a image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4. Waiting for: HTTP GET request on port 9200 path "/_cluster/health"
+2026/12/11 19:22:54 🔔 Container is ready: 9bf5ad2c1b4a
+2026/12/11 19:22:59 INFO indexed products count=500
+2026/12/11 19:22:59 INFO es query query="{\"query\":{\"multi_match\":{\"fields\":[\"name^3\",\"description\"],\"query\":\"couch\"}},\"size\":5}"
+2026/12/11 19:23:00 🐳 Stopping container: 9bf5ad2c1b4a
+2026/12/11 19:23:02 ✅ Container stopped: 9bf5ad2c1b4a
+2026/12/11 19:23:02 🐳 Terminating container: 9bf5ad2c1b4a
+2026/12/11 19:23:02 🚫 Container terminated: 9bf5ad2c1b4a
+--- PASS: TestSynonymSearch (55.82s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue	56.142s
 === RUN   TestSearchDefaultsToTen
 --- PASS: TestSearchDefaultsToTen (0.00s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	1.135s
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	2.312s
 ?   	github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model	[no test files]
 === RUN   TestAvailability
 --- PASS: TestAvailability (0.00s)
 === RUN   TestStockOverGRPC
-2026/12/11 19:08:25 github.com/testcontainers/testcontainers-go - Connected to docker: 
+2026/12/11 19:23:11 github.com/testcontainers/testcontainers-go - Connected to docker: 
   Server Version: 29.10.1
   API Version: 1.56
   Operating System: Docker Desktop
@@ -21,36 +51,30 @@ ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	1.13
   Testcontainers for Go Version: v0.45.0
   Resolved Docker Host: npipe:////./pipe/docker_engine
   Resolved Docker Socket Path: //var/run/docker.sock
-  Test SessionID: 3003467da12d2a712b4b76241a9af12312cf9f5eb2b8dbaf37c5071fb20f95c4
-  Test ProcessID: 477794b3-1ddb-412c-9387-6db5a06d77c3
-2026/12/11 19:08:25 🐳 Creating container for image postgres:16.4-alpine
-2026/12/11 19:08:28 No image auth found for https://index.docker.io/v1/. Setting empty credentials for the image: testcontainers/ryuk:0.14.0. This is expected for public images. Details: credentials not found in native keychain
-2026/12/11 19:08:32 🐳 Creating container for image testcontainers/ryuk:0.14.0
-2026/12/11 19:08:33 ✅ Container created: 1923f718cb3f
-2026/12/11 19:08:33 🐳 Starting container: 1923f718cb3f
-2026/12/11 19:08:33 ✅ Container started: 1923f718cb3f
-2026/12/11 19:08:33 ⏳ Waiting for container id 1923f718cb3f image: testcontainers/ryuk:0.14.0. Waiting for: all of: [log message "Started", port 8080/tcp to be listening]
-2026/12/11 19:08:34 Shell not found in container
-2026/12/11 19:08:34 🔔 Container is ready: 1923f718cb3f
-2026/12/11 19:08:34 ✅ Container created: daaa0f4e9fb1
-2026/12/11 19:08:34 🐳 Starting container: daaa0f4e9fb1
-2026/12/11 19:08:35 ✅ Container started: daaa0f4e9fb1
-2026/12/11 19:08:35 ⏳ Waiting for container id daaa0f4e9fb1 image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
-2026/12/11 19:08:38 🔔 Container is ready: daaa0f4e9fb1
-2026/12/11 19:08:38 🐳 Stopping container: daaa0f4e9fb1
-2026/12/11 19:08:39 ✅ Container stopped: daaa0f4e9fb1
-2026/12/11 19:08:39 🐳 Terminating container: daaa0f4e9fb1
-2026/12/11 19:08:39 🚫 Container terminated: daaa0f4e9fb1
---- PASS: TestStockOverGRPC (14.57s)
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: eab08d99-b51d-41e3-b64a-cfc5abbfc8c9
+2026/12/11 19:23:11 🐳 Creating container for image postgres:16.4-alpine
+2026/12/11 19:23:11 ⏳ Waiting for Reaper "5d791203" to be ready
+2026/12/11 19:23:11 🔥 Reaper obtained from Docker for this test session 5d791203
+2026/12/11 19:23:11 ✅ Container created: 222fc7529758
+2026/12/11 19:23:11 🐳 Starting container: 222fc7529758
+2026/12/11 19:23:12 ✅ Container started: 222fc7529758
+2026/12/11 19:23:12 ⏳ Waiting for container id 222fc7529758 image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
+2026/12/11 19:23:15 🔔 Container is ready: 222fc7529758
+2026/12/11 19:23:15 🐳 Stopping container: 222fc7529758
+2026/12/11 19:23:16 ✅ Container stopped: 222fc7529758
+2026/12/11 19:23:16 🐳 Terminating container: 222fc7529758
+2026/12/11 19:23:16 🚫 Container terminated: 222fc7529758
+--- PASS: TestStockOverGRPC (4.97s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/inventory	15.174s
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory	5.807s
 === RUN   TestEntityReturnsStock
 --- PASS: TestEntityReturnsStock (0.00s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	2.610s
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	2.064s
 ?   	github.com/mini4141/go-federated-graph-search/services/inventory/graph/model	[no test files]
 === RUN   TestPriceFromPostgres
-2026/12/11 19:08:25 github.com/testcontainers/testcontainers-go - Connected to docker: 
+2026/12/11 19:23:23 github.com/testcontainers/testcontainers-go - Connected to docker: 
   Server Version: 29.10.1
   API Version: 1.56
   Operating System: Docker Desktop
@@ -60,32 +84,29 @@ ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	2.61
   Testcontainers for Go Version: v0.45.0
   Resolved Docker Host: npipe:////./pipe/docker_engine
   Resolved Docker Socket Path: //var/run/docker.sock
-  Test SessionID: 3003467da12d2a712b4b76241a9af12312cf9f5eb2b8dbaf37c5071fb20f95c4
-  Test ProcessID: 340d0765-8da1-48c1-9dd2-a480cce9633f
-2026/12/11 19:08:25 🐳 Creating container for image postgres:16.4-alpine
-2026/12/11 19:08:29 No image auth found for https://index.docker.io/v1/. Setting empty credentials for the image: testcontainers/ryuk:0.14.0. This is expected for public images. Details: credentials not found in native keychain
-2026/12/11 19:08:33 🐳 Creating container for image testcontainers/ryuk:0.14.0
-2026/12/11 19:08:33 ⏳ Waiting for Reaper "1923f718" to be ready
-2026/12/11 19:08:34 🔥 Reaper obtained from Docker for this test session 1923f718
-2026/12/11 19:08:34 ✅ Container created: 5ae012e7802f
-2026/12/11 19:08:34 🐳 Starting container: 5ae012e7802f
-2026/12/11 19:08:34 ✅ Container started: 5ae012e7802f
-2026/12/11 19:08:34 ⏳ Waiting for container id 5ae012e7802f image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
-2026/12/11 19:08:38 🔔 Container is ready: 5ae012e7802f
-2026/12/11 19:08:38 🐳 Stopping container: 5ae012e7802f
-2026/12/11 19:08:39 ✅ Container stopped: 5ae012e7802f
-2026/12/11 19:08:39 🐳 Terminating container: 5ae012e7802f
-2026/12/11 19:08:39 🚫 Container terminated: 5ae012e7802f
---- PASS: TestPriceFromPostgres (14.32s)
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: e9045e70-f70d-4a91-885a-bc0b8847539e
+2026/12/11 19:23:23 🐳 Creating container for image postgres:16.4-alpine
+2026/12/11 19:23:23 ⏳ Waiting for Reaper "5d791203" to be ready
+2026/12/11 19:23:23 🔥 Reaper obtained from Docker for this test session 5d791203
+2026/12/11 19:23:23 ✅ Container created: bebe1f61a0df
+2026/12/11 19:23:23 🐳 Starting container: bebe1f61a0df
+2026/12/11 19:23:24 ✅ Container started: bebe1f61a0df
+2026/12/11 19:23:24 ⏳ Waiting for container id bebe1f61a0df image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
+2026/12/11 19:23:28 🔔 Container is ready: bebe1f61a0df
+2026/12/11 19:23:28 🐳 Stopping container: bebe1f61a0df
+2026/12/11 19:23:28 ✅ Container stopped: bebe1f61a0df
+2026/12/11 19:23:28 🐳 Terminating container: bebe1f61a0df
+2026/12/11 19:23:28 🚫 Container terminated: bebe1f61a0df
+--- PASS: TestPriceFromPostgres (5.76s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/pricing	15.159s
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing	6.447s
 === RUN   TestEntityReturnsPriceAndAvailability
 --- PASS: TestEntityReturnsPriceAndAvailability (0.00s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/pricing/graph	2.559s
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing/graph	2.168s
 ?   	github.com/mini4141/go-federated-graph-search/services/pricing/graph/model	[no test files]
 === RUN   TestRestViewReturnsGraphData
 --- PASS: TestRestViewReturnsGraphData (0.01s)
 PASS
-ok  	github.com/mini4141/go-federated-graph-search/services/restview	4.570s
-FAIL
+ok  	github.com/mini4141/go-federated-graph-search/services/restview	3.583s

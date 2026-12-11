@@ -1,0 +1,4 @@
+# REST view GET /products/p0001 and the same product from the graph
+REST : {"id":"p0001","name":"Compact Sofa","description":"A comfortable couch for the living room","category":"furniture","stock":7,"price":{"amount":21.36,"currency":"USD"},"available":true}
+GRAPH: {"id":"p0001","name":"Compact Sofa","description":"A comfortable couch for the living room","category":"furniture","stock":7,"price":{"amount":21.36,"currency":"USD"},"available":true}
+same data: True

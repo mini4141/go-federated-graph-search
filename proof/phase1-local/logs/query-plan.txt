@@ -1,0 +1,13 @@
+# gateway query plan for { product(id: p0001) { name stock price available } } (header Apollo-Expose-Query-Plan: true)
+Sequence
+  Fetch(service: catalogue)
+    { product(id: "p0001") { __typename id name } }
+  Parallel
+    Flatten(path: ['product'])
+      Fetch(service: inventory)
+        query($representations: [_Any!]!) { _entities(representations: $representations) { ... on Product { stock } } }
+    Flatten(path: ['product'])
+      Fetch(service: pricing)
+        query($representations: [_Any!]!) { _entities(representations: $representations) { ... on Product { price { amount currency } available } } }
+
+result: {"product": {"name": "Compact Sofa", "stock": 7, "price": {"amount": 21.36, "currency": "USD"}, "available": true}}

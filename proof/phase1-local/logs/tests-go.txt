@@ -1,0 +1,28 @@
+--- PASS: TestCatalogIsDeterministic (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/internal/platform	(cached)
+--- PASS: TestSearchDefaultsToTen (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	(cached)
+--- PASS: TestAvailability (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory	(cached)
+--- PASS: TestEntityReturnsStock (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	(cached)
+--- PASS: TestEntityReturnsPriceAndAvailability (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing/graph	(cached)
+--- PASS: TestRestViewReturnsGraphData (0.01s)
+ok  	github.com/mini4141/go-federated-graph-search/services/restview	(cached)
+
+--- PASS: TestSynonymSearch (55.82s)
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue	56.142s
+--- PASS: TestSearchDefaultsToTen (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	2.312s
+--- PASS: TestAvailability (0.00s)
+--- PASS: TestStockOverGRPC (4.97s)
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory	5.807s
+--- PASS: TestEntityReturnsStock (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	2.064s
+--- PASS: TestPriceFromPostgres (5.76s)
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing	6.447s
+--- PASS: TestEntityReturnsPriceAndAvailability (0.00s)
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing/graph	2.168s
+--- PASS: TestRestViewReturnsGraphData (0.01s)
+ok  	github.com/mini4141/go-federated-graph-search/services/restview	3.583s

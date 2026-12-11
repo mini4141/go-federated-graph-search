@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites tests="6">
-	<testsuite name="github.com/mini4141/go-federated-graph-search/gen/inventory/v1" tests="0" failures="0" errors="0" id="0" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/internal/platform" tests="1" failures="0" errors="0" id="1" hostname="DESKTOP-LSTSC86" time="2.186" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/gen/inventory/v1" tests="0" failures="0" errors="0" id="0" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/internal/platform" tests="1" failures="0" errors="0" id="1" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestCatalogIsDeterministic" classname="github.com/mini4141/go-federated-graph-search/internal/platform" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue" tests="0" failures="0" errors="0" id="2" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" tests="1" failures="0" errors="0" id="3" hostname="DESKTOP-LSTSC86" time="2.010" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue" tests="0" failures="0" errors="0" id="2" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" tests="1" failures="0" errors="0" id="3" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestSearchDefaultsToTen" classname="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model" tests="0" failures="0" errors="0" id="4" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory" tests="1" failures="0" errors="0" id="5" hostname="DESKTOP-LSTSC86" time="0.426" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model" tests="0" failures="0" errors="0" id="4" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory" tests="1" failures="0" errors="0" id="5" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestAvailability" classname="github.com/mini4141/go-federated-graph-search/services/inventory" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph" tests="1" failures="0" errors="0" id="6" hostname="DESKTOP-LSTSC86" time="1.823" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph" tests="1" failures="0" errors="0" id="6" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestEntityReturnsStock" classname="github.com/mini4141/go-federated-graph-search/services/inventory/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph/model" tests="0" failures="0" errors="0" id="7" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing" tests="0" failures="0" errors="0" id="8" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph" tests="1" failures="0" errors="0" id="9" hostname="DESKTOP-LSTSC86" time="1.926" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph/model" tests="0" failures="0" errors="0" id="7" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing" tests="0" failures="0" errors="0" id="8" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph" tests="1" failures="0" errors="0" id="9" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestEntityReturnsPriceAndAvailability" classname="github.com/mini4141/go-federated-graph-search/services/pricing/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph/model" tests="0" failures="0" errors="0" id="10" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:07:59+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/restview" tests="1" failures="0" errors="0" id="11" hostname="DESKTOP-LSTSC86" time="2.536" timestamp="2026-12-11T19:07:59+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph/model" tests="0" failures="0" errors="0" id="10" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:21:24+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/restview" tests="1" failures="0" errors="0" id="11" hostname="DESKTOP-LSTSC86" time="0.010" timestamp="2026-12-11T19:21:24+07:00">
 		<testcase name="TestRestViewReturnsGraphData" classname="github.com/mini4141/go-federated-graph-search/services/restview" time="0.010"></testcase>
 	</testsuite>
 </testsuites>

@@ -1,0 +1,9 @@
+# pricing asks inventory over gRPC (pricing field 'available'), and the same RPC called directly with grpcurl
+{
+  "productId": "p0001",
+  "qty": 7,
+  "inStock": true
+}
+# inventory service log lines show the Postgres-backed answers
+{"time":"2026-12-11T12:19:09.86253509Z","level":"INFO","msg":"grpc listening","service":"inventory","addr":"[::]:9090"}
+{"time":"2026-12-11T12:19:09.86315129Z","level":"INFO","msg":"listening","service":"inventory","addr":":8080"}

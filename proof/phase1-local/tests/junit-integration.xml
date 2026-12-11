@@ -1,18 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="8" failures="1">
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue" tests="1" failures="1" errors="0" id="0" hostname="DESKTOP-LSTSC86" time="0.729" timestamp="2026-12-11T19:08:40+07:00">
-		<testcase name="TestSynonymSearch" classname="github.com/mini4141/go-federated-graph-search/services/catalogue" time="0.000">
-			<failure message="Failed"><![CDATA[    integration_test.go:36: get provider: rootless Docker is not supported on Windows, failed to create Docker provider]]></failure>
+<testsuites tests="8">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue" tests="1" failures="0" errors="0" id="0" hostname="DESKTOP-LSTSC86" time="56.142" timestamp="2026-12-11T19:23:40+07:00">
+		<testcase name="TestSynonymSearch" classname="github.com/mini4141/go-federated-graph-search/services/catalogue" time="55.820">
+			<system-out><![CDATA[2026/12/11 19:22:07 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 15993 MB
+  Labels:
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+  Testcontainers for Go Version: v0.45.0
+  Resolved Docker Host: npipe:////./pipe/docker_engine
+  Resolved Docker Socket Path: //var/run/docker.sock
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: e7e6c2fa-bbd1-4b18-b382-fb847ddd8858
+2026/12/11 19:22:07 🐳 Creating container for image docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+2026/12/11 19:22:07 🐳 Creating container for image testcontainers/ryuk:0.14.0
+2026/12/11 19:22:07 ✅ Container created: 5d791203f6bf
+2026/12/11 19:22:07 🐳 Starting container: 5d791203f6bf
+2026/12/11 19:22:08 ✅ Container started: 5d791203f6bf
+2026/12/11 19:22:08 ⏳ Waiting for container id 5d791203f6bf image: testcontainers/ryuk:0.14.0. Waiting for: all of: [log message "Started", port 8080/tcp to be listening]
+2026/12/11 19:22:09 Shell not found in container
+2026/12/11 19:22:09 🔔 Container is ready: 5d791203f6bf
+2026/12/11 19:22:09 ✅ Container created: 9bf5ad2c1b4a
+2026/12/11 19:22:09 🐳 Starting container: 9bf5ad2c1b4a
+2026/12/11 19:22:10 ✅ Container started: 9bf5ad2c1b4a
+2026/12/11 19:22:10 ⏳ Waiting for container id 9bf5ad2c1b4a image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4. Waiting for: HTTP GET request on port 9200 path "/_cluster/health"
+2026/12/11 19:22:54 🔔 Container is ready: 9bf5ad2c1b4a
+2026/12/11 19:22:59 INFO indexed products count=500
+2026/12/11 19:22:59 INFO es query query="{\"query\":{\"multi_match\":{\"fields\":[\"name^3\",\"description\"],\"query\":\"couch\"}},\"size\":5}"
+2026/12/11 19:23:00 🐳 Stopping container: 9bf5ad2c1b4a
+2026/12/11 19:23:02 ✅ Container stopped: 9bf5ad2c1b4a
+2026/12/11 19:23:02 🐳 Terminating container: 9bf5ad2c1b4a
+2026/12/11 19:23:02 🚫 Container terminated: 9bf5ad2c1b4a]]></system-out>
 		</testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" tests="1" failures="0" errors="0" id="1" hostname="DESKTOP-LSTSC86" time="1.135" timestamp="2026-12-11T19:08:40+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" tests="1" failures="0" errors="0" id="1" hostname="DESKTOP-LSTSC86" time="2.312" timestamp="2026-12-11T19:23:40+07:00">
 		<testcase name="TestSearchDefaultsToTen" classname="github.com/mini4141/go-federated-graph-search/services/catalogue/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model" tests="0" failures="0" errors="0" id="2" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:08:40+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory" tests="2" failures="0" errors="0" id="3" hostname="DESKTOP-LSTSC86" time="15.174" timestamp="2026-12-11T19:08:40+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model" tests="0" failures="0" errors="0" id="2" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:23:40+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory" tests="2" failures="0" errors="0" id="3" hostname="DESKTOP-LSTSC86" time="5.807" timestamp="2026-12-11T19:23:40+07:00">
 		<testcase name="TestAvailability" classname="github.com/mini4141/go-federated-graph-search/services/inventory" time="0.000"></testcase>
-		<testcase name="TestStockOverGRPC" classname="github.com/mini4141/go-federated-graph-search/services/inventory" time="14.570">
-			<system-out><![CDATA[2026/12/11 19:08:25 github.com/testcontainers/testcontainers-go - Connected to docker: 
+		<testcase name="TestStockOverGRPC" classname="github.com/mini4141/go-federated-graph-search/services/inventory" time="4.970">
+			<system-out><![CDATA[2026/12/11 19:23:11 github.com/testcontainers/testcontainers-go - Connected to docker: 
   Server Version: 29.10.1
   API Version: 1.56
   Operating System: Docker Desktop
@@ -22,35 +52,29 @@
   Testcontainers for Go Version: v0.45.0
   Resolved Docker Host: npipe:////./pipe/docker_engine
   Resolved Docker Socket Path: //var/run/docker.sock
-  Test SessionID: 3003467da12d2a712b4b76241a9af12312cf9f5eb2b8dbaf37c5071fb20f95c4
-  Test ProcessID: 477794b3-1ddb-412c-9387-6db5a06d77c3
-2026/12/11 19:08:25 🐳 Creating container for image postgres:16.4-alpine
-2026/12/11 19:08:28 No image auth found for https://index.docker.io/v1/. Setting empty credentials for the image: testcontainers/ryuk:0.14.0. This is expected for public images. Details: credentials not found in native keychain
-2026/12/11 19:08:32 🐳 Creating container for image testcontainers/ryuk:0.14.0
-2026/12/11 19:08:33 ✅ Container created: 1923f718cb3f
-2026/12/11 19:08:33 🐳 Starting container: 1923f718cb3f
-2026/12/11 19:08:33 ✅ Container started: 1923f718cb3f
-2026/12/11 19:08:33 ⏳ Waiting for container id 1923f718cb3f image: testcontainers/ryuk:0.14.0. Waiting for: all of: [log message "Started", port 8080/tcp to be listening]
-2026/12/11 19:08:34 Shell not found in container
-2026/12/11 19:08:34 🔔 Container is ready: 1923f718cb3f
-2026/12/11 19:08:34 ✅ Container created: daaa0f4e9fb1
-2026/12/11 19:08:34 🐳 Starting container: daaa0f4e9fb1
-2026/12/11 19:08:35 ✅ Container started: daaa0f4e9fb1
-2026/12/11 19:08:35 ⏳ Waiting for container id daaa0f4e9fb1 image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
-2026/12/11 19:08:38 🔔 Container is ready: daaa0f4e9fb1
-2026/12/11 19:08:38 🐳 Stopping container: daaa0f4e9fb1
-2026/12/11 19:08:39 ✅ Container stopped: daaa0f4e9fb1
-2026/12/11 19:08:39 🐳 Terminating container: daaa0f4e9fb1
-2026/12/11 19:08:39 🚫 Container terminated: daaa0f4e9fb1]]></system-out>
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: eab08d99-b51d-41e3-b64a-cfc5abbfc8c9
+2026/12/11 19:23:11 🐳 Creating container for image postgres:16.4-alpine
+2026/12/11 19:23:11 ⏳ Waiting for Reaper "5d791203" to be ready
+2026/12/11 19:23:11 🔥 Reaper obtained from Docker for this test session 5d791203
+2026/12/11 19:23:11 ✅ Container created: 222fc7529758
+2026/12/11 19:23:11 🐳 Starting container: 222fc7529758
+2026/12/11 19:23:12 ✅ Container started: 222fc7529758
+2026/12/11 19:23:12 ⏳ Waiting for container id 222fc7529758 image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
+2026/12/11 19:23:15 🔔 Container is ready: 222fc7529758
+2026/12/11 19:23:15 🐳 Stopping container: 222fc7529758
+2026/12/11 19:23:16 ✅ Container stopped: 222fc7529758
+2026/12/11 19:23:16 🐳 Terminating container: 222fc7529758
+2026/12/11 19:23:16 🚫 Container terminated: 222fc7529758]]></system-out>
 		</testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph" tests="1" failures="0" errors="0" id="4" hostname="DESKTOP-LSTSC86" time="2.610" timestamp="2026-12-11T19:08:40+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph" tests="1" failures="0" errors="0" id="4" hostname="DESKTOP-LSTSC86" time="2.064" timestamp="2026-12-11T19:23:40+07:00">
 		<testcase name="TestEntityReturnsStock" classname="github.com/mini4141/go-federated-graph-search/services/inventory/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph/model" tests="0" failures="0" errors="0" id="5" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:08:40+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing" tests="1" failures="0" errors="0" id="6" hostname="DESKTOP-LSTSC86" time="15.159" timestamp="2026-12-11T19:08:40+07:00">
-		<testcase name="TestPriceFromPostgres" classname="github.com/mini4141/go-federated-graph-search/services/pricing" time="14.320">
-			<system-out><![CDATA[2026/12/11 19:08:25 github.com/testcontainers/testcontainers-go - Connected to docker: 
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/inventory/graph/model" tests="0" failures="0" errors="0" id="5" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:23:40+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing" tests="1" failures="0" errors="0" id="6" hostname="DESKTOP-LSTSC86" time="6.447" timestamp="2026-12-11T19:23:40+07:00">
+		<testcase name="TestPriceFromPostgres" classname="github.com/mini4141/go-federated-graph-search/services/pricing" time="5.760">
+			<system-out><![CDATA[2026/12/11 19:23:23 github.com/testcontainers/testcontainers-go - Connected to docker: 
   Server Version: 29.10.1
   API Version: 1.56
   Operating System: Docker Desktop
@@ -60,29 +84,27 @@
   Testcontainers for Go Version: v0.45.0
   Resolved Docker Host: npipe:////./pipe/docker_engine
   Resolved Docker Socket Path: //var/run/docker.sock
-  Test SessionID: 3003467da12d2a712b4b76241a9af12312cf9f5eb2b8dbaf37c5071fb20f95c4
-  Test ProcessID: 340d0765-8da1-48c1-9dd2-a480cce9633f
-2026/12/11 19:08:25 🐳 Creating container for image postgres:16.4-alpine
-2026/12/11 19:08:29 No image auth found for https://index.docker.io/v1/. Setting empty credentials for the image: testcontainers/ryuk:0.14.0. This is expected for public images. Details: credentials not found in native keychain
-2026/12/11 19:08:33 🐳 Creating container for image testcontainers/ryuk:0.14.0
-2026/12/11 19:08:33 ⏳ Waiting for Reaper "1923f718" to be ready
-2026/12/11 19:08:34 🔥 Reaper obtained from Docker for this test session 1923f718
-2026/12/11 19:08:34 ✅ Container created: 5ae012e7802f
-2026/12/11 19:08:34 🐳 Starting container: 5ae012e7802f
-2026/12/11 19:08:34 ✅ Container started: 5ae012e7802f
-2026/12/11 19:08:34 ⏳ Waiting for container id 5ae012e7802f image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
-2026/12/11 19:08:38 🔔 Container is ready: 5ae012e7802f
-2026/12/11 19:08:38 🐳 Stopping container: 5ae012e7802f
-2026/12/11 19:08:39 ✅ Container stopped: 5ae012e7802f
-2026/12/11 19:08:39 🐳 Terminating container: 5ae012e7802f
-2026/12/11 19:08:39 🚫 Container terminated: 5ae012e7802f]]></system-out>
+  Test SessionID: 35be108d65c33ecd4607cf019d5260081f012b3ef8279a7612ad5feae042a1fb
+  Test ProcessID: e9045e70-f70d-4a91-885a-bc0b8847539e
+2026/12/11 19:23:23 🐳 Creating container for image postgres:16.4-alpine
+2026/12/11 19:23:23 ⏳ Waiting for Reaper "5d791203" to be ready
+2026/12/11 19:23:23 🔥 Reaper obtained from Docker for this test session 5d791203
+2026/12/11 19:23:23 ✅ Container created: bebe1f61a0df
+2026/12/11 19:23:23 🐳 Starting container: bebe1f61a0df
+2026/12/11 19:23:24 ✅ Container started: bebe1f61a0df
+2026/12/11 19:23:24 ⏳ Waiting for container id bebe1f61a0df image: postgres:16.4-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
+2026/12/11 19:23:28 🔔 Container is ready: bebe1f61a0df
+2026/12/11 19:23:28 🐳 Stopping container: bebe1f61a0df
+2026/12/11 19:23:28 ✅ Container stopped: bebe1f61a0df
+2026/12/11 19:23:28 🐳 Terminating container: bebe1f61a0df
+2026/12/11 19:23:28 🚫 Container terminated: bebe1f61a0df]]></system-out>
 		</testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph" tests="1" failures="0" errors="0" id="7" hostname="DESKTOP-LSTSC86" time="2.559" timestamp="2026-12-11T19:08:40+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph" tests="1" failures="0" errors="0" id="7" hostname="DESKTOP-LSTSC86" time="2.168" timestamp="2026-12-11T19:23:40+07:00">
 		<testcase name="TestEntityReturnsPriceAndAvailability" classname="github.com/mini4141/go-federated-graph-search/services/pricing/graph" time="0.000"></testcase>
 	</testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph/model" tests="0" failures="0" errors="0" id="8" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:08:40+07:00"></testsuite>
-	<testsuite name="github.com/mini4141/go-federated-graph-search/services/restview" tests="1" failures="0" errors="0" id="9" hostname="DESKTOP-LSTSC86" time="4.570" timestamp="2026-12-11T19:08:40+07:00">
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/pricing/graph/model" tests="0" failures="0" errors="0" id="8" hostname="DESKTOP-LSTSC86" time="0.000" timestamp="2026-12-11T19:23:40+07:00"></testsuite>
+	<testsuite name="github.com/mini4141/go-federated-graph-search/services/restview" tests="1" failures="0" errors="0" id="9" hostname="DESKTOP-LSTSC86" time="3.583" timestamp="2026-12-11T19:23:40+07:00">
 		<testcase name="TestRestViewReturnsGraphData" classname="github.com/mini4141/go-federated-graph-search/services/restview" time="0.010"></testcase>
 	</testsuite>
 </testsuites>
