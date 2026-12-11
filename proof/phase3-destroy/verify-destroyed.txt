@@ -1,0 +1,6 @@
+ok   resource group rg-go-federated-graph-search does not exist
+ok   no AKS tagged Project=go-federated-graph-search
+ok   no PostgreSQL tagged Project=go-federated-graph-search
+ok   no Container Registry tagged Project=go-federated-graph-search
+ok   no Public IP tagged Project=go-federated-graph-search
+ok   no resource tagged Project=go-federated-graph-search

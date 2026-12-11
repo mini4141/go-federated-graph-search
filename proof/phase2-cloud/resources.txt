@@ -1,0 +1,15 @@
+Name                           Location
+-----------------------------  -------------
+psql-fedgraph-6mg3x            southeastasia
+acrfedgraph6mg3x               southeastasia
+aks-go-federated-graph-search  southeastasia
+kv-fedgraph-6mg3x              southeastasia
+
+acr_admin_password<REDACTED> = <sensitive>
+acr_admin_username = "acrfedgraph6mg3x"
+acr_login_server = "acrfedgraph6mg3x.azurecr.io"
+acr_name = "acrfedgraph6mg3x"
+aks_name = "aks-go-federated-graph-search"
+key<REDACTED> = "kv-fedgraph-6mg3x"
+postgres_host = "psql-fedgraph-6mg3x.postgres.database.azure.com"
+resource_group = "rg-go-federated-graph-search"

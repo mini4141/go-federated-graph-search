@@ -1,0 +1,5 @@
+name: aks-go-federated-graph-search
+nodes: 1
+state: Running
+version: '1.36'
+vmSize: Standard_FX2ms_v2

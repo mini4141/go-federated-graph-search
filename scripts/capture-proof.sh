@@ -46,6 +46,10 @@ case "$phase" in
     { az resource list -g "$RG" --subscription "$SUB" --query '[].{name:name,type:type,location:location}' -o table; echo; tf output; } 2>&1 | redact >"$P/resources.txt"
     { kubectl get nodes -o wide; echo; kubectl get pods,svc -o wide; echo; helm list; } 2>&1 | redact >"$P/logs/cloud-pods.txt"
     az aks show -g "$RG" --subscription "$SUB" -n "$(tf output -raw aks_name)" --query '{name:name,version:kubernetesVersion,vmSize:agentPoolProfiles[0].vmSize,nodes:agentPoolProfiles[0].count,state:powerState.code}' -o yaml 2>&1 | redact >"$P/logs/aks.txt"
+    # Elasticsearch has no public endpoint: reach it through a port-forward for the search proof
+    kubectl port-forward svc/elasticsearch 19200:9200 >/dev/null 2>&1 & PF=$!
+    trap 'kill $PF 2>/dev/null || true' EXIT
+    export ES_URL=http://localhost:19200; wait_http "$ES_URL/products/_count" 30
     { q_headline; echo; q_plan; echo; q_es; echo; q_rest; } 2>&1 | redact | tee "$P/logs/cloud-query.txt"
     shot "$P/logs/cloud-query.txt" "$P/screenshots/01-cloud-graphql.png" "Cloud (AKS): federated query, query plan, search and REST view"
     shot "$P/logs/cloud-pods.txt" "$P/screenshots/02-cloud-pods.png" "Cloud (AKS): nodes, pods and services"

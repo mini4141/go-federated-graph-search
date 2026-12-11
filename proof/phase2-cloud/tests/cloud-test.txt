@@ -1,0 +1,7 @@
+# cloud smoke test, 2026-12-11T12:59:15Z
+PASS search 'couch' ranks a sofa first with score, stock and price
+PASS 500 products are queryable (last id p0500)
+PASS pricing -> inventory gRPC: 'available' matches stock
+PASS REST view returns the product
+PASS REST view answers 404 for an unknown id
+all cloud checks passed

@@ -61,5 +61,5 @@ Needs `az login`. Resources live in `rg-go-federated-graph-search` and are tagge
 ## More
 
 - Proof of every feature: [proof/README.md](proof/README.md)
-- Write-up: [docs/PORTFOLIO.md](docs/PORTFOLIO.md) (added in the last phase)
+- Write-up: [docs/PORTFOLIO.md](docs/PORTFOLIO.md) 
 - Decisions: [docs/DECISIONS.md](docs/DECISIONS.md), AI usage: [docs/AI_USAGE.md](docs/AI_USAGE.md)

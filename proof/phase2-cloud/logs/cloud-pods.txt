@@ -1,0 +1,22 @@
+NAME                              STATUS   ROLES    AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+aks-default-79873670-vmss000000   Ready    <none>   16m   v1.36.6   <IP>    <none>        Ubuntu 24.04.5 LTS   6.8.0-1074-azure (amd64)   containerd://2.3.7-6
+
+NAME                                READY   STATUS    RESTARTS   AGE   IP            NODE                              NOMINATED NODE   READINESS GATES
+pod/catalogue-76857ffbdd-jxpn9      1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+pod/elasticsearch-c987b544b-hkzcf   1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+pod/inventory-7b7fb4b595-brlwr      1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+pod/pricing-f5d78c745-rz6kt         1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+pod/restview-5c5f8fbb6f-nn74q       1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+pod/router-5fb8d549cb-wzzz6         1/1     Running   0          10m   <IP>   aks-default-79873670-vmss000000   <none>           <none>
+
+NAME                    TYPE           CLUSTER-IP     EXTERNAL-IP      PORT(S)             AGE   SELECTOR
+service/catalogue       ClusterIP      <IP>   <none>           8080/TCP            10m   app=catalogue
+service/elasticsearch   ClusterIP      <IP>     <none>           9200/TCP            10m   app=elasticsearch
+service/inventory       ClusterIP      <IP>   <none>           8080/TCP,9090/TCP   10m   app=inventory
+service/kubernetes      ClusterIP      <IP>       <none>           443/TCP             18m   <none>
+service/pricing         ClusterIP      <IP>   <none>           8080/TCP            10m   app=pricing
+service/restview        LoadBalancer   <IP>     <IP>   80:31596/TCP        10m   app=restview
+service/router          LoadBalancer   <IP>   <IP>    4000:30851/TCP      10m   app=router
+
+NAME	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART         	APP VERSION
+fg  	default  	1       	2026-12-11 19:48:42.5903094 +0700 +07	deployed	fedgraph-0.1.0	0.1.0      
