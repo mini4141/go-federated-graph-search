@@ -41,7 +41,7 @@ Started: 2026-12-11. Cloud window start: 2026-12-11T12:37:35Z (deploy.sh start; 
 
 ## Phase 4: Write-up
 - [x] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`
-- [ ] disk back to baseline (see top)
+- [x] disk back to baseline (see top): 42 GB free after WSL disk compaction vs 34 GB baseline
 
 ## Phase notes
 - Phase 1 done 2026-12-11: `scripts/test-all.sh` green locally, CI green on `main` (run 48779990521), proof in `proof/phase1-local/`.
