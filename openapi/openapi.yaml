@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Product view
+  version: 1.0.0
+  description: >-
+    A REST view over the federated graph. Each call runs one GraphQL query through the
+    gateway, so the data is the same as the graph returns.
+  contact:
+    name: Project repository
+    url: https://github.com/mini4141/go-federated-graph-search
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:8081
+tags:
+  - name: products
+    description: Products with stock and price
+paths:
+  /products/{id}:
+    get:
+      tags: [products]
+      operationId: getProduct
+      summary: Get one product with its stock and price
+      description: >-
+        Returns catalogue data, stock from inventory and price from pricing for one product,
+        read through the federation gateway.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Product id, for example p0001
+          schema:
+            type: string
+            example: p0001
+      responses:
+        "200":
+          description: The product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: No product with this id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: The gateway failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Product:
+      type: object
+      required: [id, name, stock, price, available]
+      properties:
+        id:
+          type: string
+          example: p0001
+        name:
+          type: string
+          example: Compact Sofa
+        description:
+          type: string
+        category:
+          type: string
+        stock:
+          type: integer
+          example: 7
+        price:
+          $ref: "#/components/schemas/Money"
+        available:
+          type: boolean
+    Money:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount:
+          type: number
+          example: 21.36
+        currency:
+          type: string
+          example: USD
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

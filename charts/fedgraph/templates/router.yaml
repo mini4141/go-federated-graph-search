@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: router-config
+data:
+  router.yaml: |
+{{ .Files.Get "files/router.yaml" | indent 4 }}
+  supergraph.graphql: |
+{{ .Files.Get "files/supergraph.graphql" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: router
+  labels: {app: router}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: router}
+  template:
+    metadata:
+      labels: {app: router}
+    spec:
+      containers:
+        - name: router
+          image: {{ .Values.router.image }}
+          args: ["--config", "/config/router.yaml", "--supergraph", "/config/supergraph.graphql", "--log", "info"]
+          ports:
+            - {name: graphql, containerPort: 4000}
+            - {name: health, containerPort: 8088}
+          readinessProbe:
+            httpGet: {path: /health, port: health}
+            periodSeconds: 5
+            failureThreshold: 60
+          volumeMounts:
+            - {name: config, mountPath: /config}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+      volumes:
+        - name: config
+          configMap: {name: router-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: router
+  labels: {app: router}
+spec:
+  type: {{ .Values.publicServiceType }}
+  selector: {app: router}
+  ports:
+    - {name: graphql, port: 4000, targetPort: graphql}

@@ -1,0 +1,8 @@
+type Product @key(fields: "id") {
+  id: ID!
+  stock: Int!
+}
+
+type Query {
+  stock(productId: ID!): Int
+}

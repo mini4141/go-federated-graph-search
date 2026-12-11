@@ -1,0 +1,16 @@
+.env
+.local/
+node_modules/
+bin/
+dist/
+build/
+target/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+kubeconfig*
+*.pem
+*.key
+tfplan
+charts/fedgraph/files/

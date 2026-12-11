@@ -1,0 +1,13 @@
+type Product @key(fields: "id") {
+  id: ID!
+  name: String!
+  description: String!
+  category: String!
+  "Elasticsearch relevance score, set only on search results."
+  score: Float
+}
+
+type Query {
+  product(id: ID!): Product
+  search(q: String!, limit: Int = 10): [Product!]!
+}

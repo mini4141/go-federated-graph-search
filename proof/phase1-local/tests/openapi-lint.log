@@ -1,0 +1,6 @@
+
+c:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/2-go-federated-graph-search/openapi/openapi.yaml
+  2:6  warning  info-contact           Info object must have "contact" object.                        info
+ 18:9  warning  operation-description  Operation "description" must be present and non-empty string.  paths./products/{id}.get
+
+✖ 2 problems (0 errors, 2 warnings, 0 infos, 0 hints)

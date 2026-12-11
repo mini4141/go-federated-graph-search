@@ -1,0 +1,7 @@
+.git
+.local
+gateway/node_modules
+proof
+infra
+charts
+docs

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: fedgraph
+description: Go subgraphs, Apollo Router gateway, REST view and Elasticsearch
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

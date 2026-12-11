@@ -1,0 +1,15 @@
+type Money {
+  amount: Float!
+  currency: String!
+}
+
+type Product @key(fields: "id") {
+  id: ID!
+  price: Money!
+  "True when the inventory service reports stock over gRPC."
+  available: Boolean!
+}
+
+type Query {
+  price(productId: ID!): Money
+}

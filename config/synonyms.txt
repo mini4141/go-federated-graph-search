@@ -1,0 +1,6 @@
+couch, sofa, settee
+notebook, laptop
+trainers, sneakers, shoes
+coat, jacket
+earphones, headphones, headset
+rucksack, backpack

@@ -1,0 +1,63 @@
+{{- /* The four Go services share one shape. */ -}}
+{{- $services := dict
+  "catalogue" (dict "env" (list (dict "name" "ES_URL" "value" "http://elasticsearch:9200")))
+  "inventory" (dict "env" (list) "db" true "grpc" true)
+  "pricing"   (dict "env" (list (dict "name" "INVENTORY_GRPC_ADDR" "value" "inventory:9090")) "db" true)
+  "restview"  (dict "env" (list (dict "name" "ROUTER_URL" "value" "http://router:4000/")) "public" true)
+-}}
+{{- range $name, $svc := $services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {app: {{ $name }}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: {{ $name }}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+    spec:
+      {{- include "fedgraph.pullSecret" $ | nindent 6 }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "fedgraph.image" (dict "root" $ "name" $name) }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          ports:
+            - {name: http, containerPort: 8080}
+            {{- if $svc.grpc }}
+            - {name: grpc, containerPort: 9090}
+            {{- end }}
+          env:
+            - {name: CATALOGUE_SIZE, value: {{ $.Values.catalogueSize | quote }}}
+            {{- range $svc.env }}
+            - {name: {{ .name }}, value: {{ .value | quote }}}
+            {{- end }}
+            {{- if $svc.db }}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: fedgraph-db, key: DATABASE_URL}}
+            {{- end }}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {app: {{ $name }}}
+spec:
+  type: {{ if $svc.public }}{{ $.Values.publicServiceType }}{{ else }}ClusterIP{{ end }}
+  selector: {app: {{ $name }}}
+  ports:
+    - {name: http, port: {{ if $svc.public }}80{{ else }}8080{{ end }}, targetPort: http}
+    {{- if $svc.grpc }}
+    - {name: grpc, port: 9090, targetPort: grpc}
+    {{- end }}
+{{- end }}

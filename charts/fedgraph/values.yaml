@@ -1,0 +1,24 @@
+image:
+  registry: fedgraph          # in the cloud: <acr login server>/fedgraph
+  tag: dev
+  pullPolicy: IfNotPresent
+imagePullSecret: ""
+
+catalogueSize: 500
+
+# local PostgreSQL stand-in (kind). In the cloud this is false and the Secret `fedgraph-db`
+# (key DATABASE_URL) is created from Key Vault by scripts/deploy.sh.
+postgres:
+  enabled: true
+  image: postgres:16.4-alpine
+  password: fedgraph-local
+
+elasticsearch:
+  image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+  heap: 512m
+
+router:
+  image: ghcr.io/apollographql/router:v2.1.3
+
+# ClusterIP on kind (port-forward), LoadBalancer in the cloud for the router and the REST view.
+publicServiceType: ClusterIP

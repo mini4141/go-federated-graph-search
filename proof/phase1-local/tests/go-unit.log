@@ -1,0 +1,30 @@
+?   	github.com/mini4141/go-federated-graph-search/gen/inventory/v1	[no test files]
+=== RUN   TestCatalogIsDeterministic
+--- PASS: TestCatalogIsDeterministic (0.00s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/internal/platform	2.186s
+?   	github.com/mini4141/go-federated-graph-search/services/catalogue	[no test files]
+=== RUN   TestSearchDefaultsToTen
+--- PASS: TestSearchDefaultsToTen (0.00s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/catalogue/graph	2.010s
+?   	github.com/mini4141/go-federated-graph-search/services/catalogue/graph/model	[no test files]
+=== RUN   TestAvailability
+--- PASS: TestAvailability (0.00s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory	0.426s
+=== RUN   TestEntityReturnsStock
+--- PASS: TestEntityReturnsStock (0.00s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/inventory/graph	1.823s
+?   	github.com/mini4141/go-federated-graph-search/services/inventory/graph/model	[no test files]
+?   	github.com/mini4141/go-federated-graph-search/services/pricing	[no test files]
+=== RUN   TestEntityReturnsPriceAndAvailability
+--- PASS: TestEntityReturnsPriceAndAvailability (0.00s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/pricing/graph	1.926s
+?   	github.com/mini4141/go-federated-graph-search/services/pricing/graph/model	[no test files]
+=== RUN   TestRestViewReturnsGraphData
+--- PASS: TestRestViewReturnsGraphData (0.01s)
+PASS
+ok  	github.com/mini4141/go-federated-graph-search/services/restview	2.536s

@@ -1,0 +1,12 @@
+{
+  "name": "fedgraph-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compose": "node compose.mjs",
+    "check": "node compose.mjs --check"
+  },
+  "dependencies": {
+    "@apollo/composition": "2.13.3"
+  }
+}

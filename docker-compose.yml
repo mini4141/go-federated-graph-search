@@ -1,0 +1,63 @@
+name: fedgraph
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_USER: fedgraph
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fedgraph-local}
+      POSTGRES_DB: fedgraph
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fedgraph"]
+      interval: 3s
+      retries: 20
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.4
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - ./config/synonyms.txt:/usr/share/elasticsearch/config/analysis/synonyms.txt:ro
+    ports: ["9200:9200"]
+
+  inventory:
+    build: { context: ., args: { SERVICE: inventory } }
+    image: fedgraph/inventory:dev
+    ports: ["9090:9090"]
+    environment: &db
+      DATABASE_URL: postgres://fedgraph:${POSTGRES_PASSWORD:-fedgraph-local}@postgres:5432/fedgraph?sslmode=disable
+    depends_on: { postgres: { condition: service_healthy } }
+
+  pricing:
+    build: { context: ., args: { SERVICE: pricing } }
+    image: fedgraph/pricing:dev
+    environment:
+      <<: *db
+      INVENTORY_GRPC_ADDR: inventory:9090
+    depends_on: [inventory]
+
+  catalogue:
+    build: { context: ., args: { SERVICE: catalogue } }
+    image: fedgraph/catalogue:dev
+    environment:
+      ES_URL: http://elasticsearch:9200
+    depends_on: [elasticsearch]
+
+  router:
+    image: ghcr.io/apollographql/router:v2.1.3
+    command: ["--config", "/config/router.yaml", "--supergraph", "/config/supergraph.graphql", "--log", "info"]
+    volumes:
+      - ./gateway/router.yaml:/config/router.yaml:ro
+      - ./supergraph.graphql:/config/supergraph.graphql:ro
+    ports: ["4000:4000"]
+    depends_on: [catalogue, inventory, pricing]
+
+  restview:
+    build: { context: ., args: { SERVICE: restview } }
+    image: fedgraph/restview:dev
+    environment:
+      ROUTER_URL: http://router:4000/
+    ports: ["8081:8080"]
+    depends_on: [router]

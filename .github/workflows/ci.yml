@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: azure/setup-helm@v4
+      - uses: bufbuild/buf-setup-action@v1
+      - name: Install Go test tools
+        run: go install github.com/jstemmer/go-junit-report/v2@latest
+      - name: Build
+        run: go build ./...
+      - name: Test layers (unit, Testcontainers, supergraph, buf, OpenAPI, Helm)
+        run: bash scripts/test-all.sh
+        env:
+          TEST_OUT: test-reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: test-reports
